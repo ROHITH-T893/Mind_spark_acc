@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@source "../";
+
+
+/* ─────────────────────────────────────────────────────────────
+   Tailwind v4 Theme — All tokens defined via @theme
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --spacing: 0.25rem;
+
+  /* Brand blues */
+  --color-brand-50:  #eef3ff;
+  --color-brand-100: #dae2ff;
+  --color-brand-200: #b2c5ff;
+  --color-brand-300: #7fa0ff;
+  --color-brand-400: #4d79ff;
+  --color-brand-500: #2655f5;
+  --color-brand-600: #0040d4;
+  --color-brand-700: #0033aa;
+  --color-brand-800: #002885;
+  --color-brand-900: #001a5c;
+  --color-brand-950: #000d30;
+
+  /* Accent amber / gold */
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
+
+  /* Dark surfaces */
+  --color-surface-900: #07080f;
+  --color-surface-800: #0d0f1a;
+  --color-surface-700: #121424;
+  --color-surface-600: #181b2e;
+  --color-surface-500: #1e2239;
+  --color-surface-400: #252a47;
+  --color-surface-300: #2e3460;
+
+  /* Text / ink */
+  --color-ink-primary:   #f0f2ff;
+  --color-ink-secondary: #9aa3c8;
+  --color-ink-muted:     #5a6390;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-body:    'Manrope', sans-serif;
+
+  /* Border radius */
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+
+  /* Shadows */
+  --shadow-glow-sm:    0 0 20px rgba(0, 64, 212, 0.3);
+  --shadow-glow-md:    0 0 40px rgba(0, 64, 212, 0.4);
+  --shadow-glow-lg:    0 0 80px rgba(0, 64, 212, 0.3), 0 0 160px rgba(0, 64, 212, 0.1);
+  --shadow-card:       0 8px 32px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 64, 212, 0.2);
+
+  /* Keyframes */
+  --animate-float:     float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s ease-in-out infinite;
+  --animate-shimmer:   shimmer 4s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-16px); }
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  @keyframes blob-drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%       { transform: translate(30px, -40px) scale(1.1); }
+    66%       { transform: translate(-20px, 20px) scale(0.95); }
+  }
+
+  @keyframes wa-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    50%       { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+  }
+}
+
+/* ─── CSS Custom Properties ─────────────────────────────────── */
+:root {
+  --brand-primary:   #0040d4;
+  --brand-light:     #2655f5;
+  --surface-base:    #07080f;
+  --surface-card:    #0d0f1a;
+  --surface-raised:  #121424;
+  --ink-primary:     #f0f2ff;
+  --ink-secondary:   #9aa3c8;
+  --ink-muted:       #5a6390;
+  --accent-gold:     #f59e0b;
+}
+
+/* ─── Reset & Base ───────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background-color: #07080f;
+  color: #f0f2ff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Selection ─────────────────────────────────────────────── */
+::selection {
+  background: rgba(0, 64, 212, 0.4);
+  color: #fff;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #07080f; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0040d4, #2655f5);
+  border-radius: 3px;
+}
+
+/* ─── Section spacing ───────────────────────────────────────── */
+.section-pad {
+  padding-block: 4rem;
+}
+@media (min-width: 768px) {
+  .section-pad {
+    padding-block: 6rem;
+  }
+}
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-block: 7rem;
+  }
+}
+
+/* ─── Glassmorphism ─────────────────────────────────────────── */
+.glass {
+  background: rgba(13, 15, 26, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-strong {
+  background: rgba(7, 8, 15, 0.85);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Gradient Text ─────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #7fa0ff 0%, #ffffff 50%, #4d79ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 50%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Shimmer animated text ─────────────────────────────────── */
+.shimmer-text {
+  background: linear-gradient(90deg, #7fa0ff 0%, #ffffff 30%, #4d79ff 60%, #ffffff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ─── Blob animations ───────────────────────────────────────── */
+.blob-animate         { animation: blob-drift 12s ease-in-out infinite; }
+.blob-animate-delay   { animation: blob-drift 16s ease-in-out infinite reverse; animation-delay: 3s; }
+
+/* ─── WhatsApp pulse ring ───────────────────────────────────── */
+.wa-pulse { animation: wa-pulse 2s ease-in-out infinite; }
+
+/* ─── Card hover lift + glow ────────────────────────────────── */
+.card-hover-glow {
+  transition: box-shadow 0.4s ease, transform 0.4s ease, border-color 0.4s ease;
+}
+.card-hover-glow:hover {
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 64, 212, 0.25);
+  transform: translateY(-4px);
+  border-color: rgba(0, 64, 212, 0.35) !important;
+}
+
+/* ─── Animated underline links ──────────────────────────────── */
+.animated-link { position: relative; }
+.animated-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, #0040d4, #2655f5);
+  border-radius: 1px;
+  transition: width 0.3s ease;
+}
+.animated-link:hover::after { width: 100%; }
+
+/* ─── Background images / gradients (used inline via style) ─── */
+.bg-cta-gradient  { background: linear-gradient(135deg, #0033aa 0%, #0040d4 50%, #2655f5 100%); }
+.bg-hero-gradient { background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(0,64,212,0.12), transparent); }
